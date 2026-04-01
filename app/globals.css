@@ -1,92 +1,362 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fdf6ff;
-  --foreground: #4a3f5c;
+  --background: #008080;
+  --foreground: #000000;
+  --win-silver: #d4d0c8;
+  --win-silver-dark: #808080;
+  --win-silver-darker: #404040;
+  --win-silver-light: #ffffff;
+  --win-title-start: #0a246a;
+  --win-title-end: #a6caf0;
+  --win-blue: #0000ff;
+  --win-border-light: #ffffff;
+  --win-border-dark: #808080;
+  --win-border-darker: #404040;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Tahoma", "MS Sans Serif", "Arial", sans-serif;
+  --font-mono: "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "BIZ UDGothic", Arial, sans-serif;
+  font-family: "Tahoma", "MS Sans Serif", Arial, sans-serif;
+  font-size: 11px;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
+/* Windows 2000 raised button effect */
+.win-btn {
+  background: var(--win-silver);
+  border-top: 2px solid var(--win-border-light);
+  border-left: 2px solid var(--win-border-light);
+  border-right: 2px solid var(--win-border-darker);
+  border-bottom: 2px solid var(--win-border-darker);
+  padding: 3px 12px;
+  cursor: pointer;
+  font-family: "Tahoma", "MS Sans Serif", Arial, sans-serif;
+  font-size: 11px;
+  color: #000;
+  min-width: 75px;
+  text-align: center;
+  user-select: none;
 }
 
-@keyframes pop-in {
-  0% { transform: scale(0.8); opacity: 0; }
-  70% { transform: scale(1.05); }
-  100% { transform: scale(1); opacity: 1; }
+.win-btn:active {
+  border-top: 2px solid var(--win-border-darker);
+  border-left: 2px solid var(--win-border-darker);
+  border-right: 2px solid var(--win-border-light);
+  border-bottom: 2px solid var(--win-border-light);
+  padding-top: 4px;
+  padding-left: 13px;
 }
 
-@keyframes slide-in {
-  0% { transform: translateX(-20px); opacity: 0; }
-  100% { transform: translateX(0); opacity: 1; }
+.win-btn:disabled {
+  color: var(--win-border-dark);
+  cursor: default;
+  text-shadow: 1px 1px 0 #fff;
 }
 
-@keyframes fade-out {
-  0% { transform: scale(1); opacity: 1; }
-  100% { transform: scale(0.8); opacity: 0; }
+/* Inset panel / sunken input box */
+.win-inset {
+  border-top: 2px solid var(--win-border-darker);
+  border-left: 2px solid var(--win-border-darker);
+  border-right: 2px solid var(--win-border-light);
+  border-bottom: 2px solid var(--win-border-light);
+  background: #ffffff;
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+/* Raised panel */
+.win-raised {
+  border-top: 2px solid var(--win-border-light);
+  border-left: 2px solid var(--win-border-light);
+  border-right: 2px solid var(--win-border-darker);
+  border-bottom: 2px solid var(--win-border-darker);
+  background: var(--win-silver);
 }
 
-.animate-pop-in {
-  animation: pop-in 0.3s ease-out forwards;
+/* Window title bar */
+.win-titlebar {
+  background: linear-gradient(to right, var(--win-title-start), var(--win-title-end));
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 3px 4px 3px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
 }
 
-.animate-slide-in {
-  animation: slide-in 0.3s ease-out forwards;
+/* Window title bar buttons */
+.win-title-btn {
+  width: 16px;
+  height: 14px;
+  background: var(--win-silver);
+  border-top: 1px solid var(--win-border-light);
+  border-left: 1px solid var(--win-border-light);
+  border-right: 1px solid var(--win-border-darker);
+  border-bottom: 1px solid var(--win-border-darker);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #000;
+  cursor: pointer;
+  margin-left: 2px;
+  font-family: "Marlett", "Tahoma", sans-serif;
 }
 
-.animate-fade-out {
-  animation: fade-out 0.2s ease-in forwards;
+.win-title-btn:active {
+  border-top: 1px solid var(--win-border-darker);
+  border-left: 1px solid var(--win-border-darker);
+  border-right: 1px solid var(--win-border-light);
+  border-bottom: 1px solid var(--win-border-light);
 }
 
-/* Custom checkbox */
+.win-title-btn.close {
+  background: var(--win-silver);
+}
+
+/* Checkbox */
 input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
-  width: 22px;
-  height: 22px;
-  border: 2.5px solid #d8b4fe;
-  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  border-top: 2px solid var(--win-border-darker);
+  border-left: 2px solid var(--win-border-darker);
+  border-right: 2px solid var(--win-border-light);
+  border-bottom: 2px solid var(--win-border-light);
+  background: #ffffff;
   cursor: pointer;
   position: relative;
   flex-shrink: 0;
-  transition: all 0.2s ease;
-  background: white;
-}
-
-input[type="checkbox"]:checked {
-  background: linear-gradient(135deg, #f9a8d4, #c084fc);
-  border-color: #c084fc;
 }
 
 input[type="checkbox"]:checked::after {
   content: "✓";
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: white;
-  font-size: 13px;
+  top: -3px;
+  left: 0px;
+  color: #000;
+  font-size: 11px;
   font-weight: bold;
+  font-family: "Tahoma", Arial, sans-serif;
 }
 
-input[type="checkbox"]:hover {
-  border-color: #a855f7;
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 17px;
+  height: 17px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--win-silver);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--win-silver);
+  border-top: 2px solid var(--win-border-light);
+  border-left: 2px solid var(--win-border-light);
+  border-right: 2px solid var(--win-border-darker);
+  border-bottom: 2px solid var(--win-border-darker);
+}
+
+::-webkit-scrollbar-button {
+  background: var(--win-silver);
+  border-top: 2px solid var(--win-border-light);
+  border-left: 2px solid var(--win-border-light);
+  border-right: 2px solid var(--win-border-darker);
+  border-bottom: 2px solid var(--win-border-darker);
+  display: block;
+}
+
+/* Taskbar */
+.win-taskbar {
+  background: var(--win-silver);
+  border-top: 2px solid var(--win-border-light);
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  gap: 4px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+/* Menu bar */
+.win-menubar {
+  background: var(--win-silver);
+  border-bottom: 1px solid var(--win-border-dark);
+  display: flex;
+  align-items: center;
+  padding: 2px 4px;
+  gap: 0;
+}
+
+.win-menu-item {
+  padding: 2px 8px;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: "Tahoma", Arial, sans-serif;
+  user-select: none;
+}
+
+.win-menu-item:hover {
+  background: #0a246a;
+  color: #ffffff;
+}
+
+/* Separator */
+.win-separator {
+  border: none;
+  border-top: 1px solid var(--win-border-dark);
+  border-bottom: 1px solid var(--win-border-light);
+  margin: 3px 2px;
+}
+
+/* Status bar */
+.win-statusbar {
+  background: var(--win-silver);
+  border-top: 2px solid var(--win-border-darker);
+  padding: 2px 6px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.win-statusbar-panel {
+  border-top: 1px solid var(--win-border-darker);
+  border-left: 1px solid var(--win-border-darker);
+  border-right: 1px solid var(--win-border-light);
+  border-bottom: 1px solid var(--win-border-light);
+  padding: 1px 6px;
+  font-size: 11px;
+}
+
+/* Input */
+.win-input {
+  border-top: 2px solid var(--win-border-darker);
+  border-left: 2px solid var(--win-border-darker);
+  border-right: 2px solid var(--win-border-light);
+  border-bottom: 2px solid var(--win-border-light);
+  background: #ffffff;
+  padding: 3px 4px;
+  font-family: "Tahoma", Arial, sans-serif;
+  font-size: 11px;
+  color: #000;
+  outline: none;
+}
+
+.win-input:focus {
+  outline: 1px dotted #000;
+  outline-offset: -3px;
+}
+
+/* Progress bar */
+.win-progress-track {
+  border-top: 2px solid var(--win-border-darker);
+  border-left: 2px solid var(--win-border-darker);
+  border-right: 2px solid var(--win-border-light);
+  border-bottom: 2px solid var(--win-border-light);
+  background: #ffffff;
+  height: 18px;
+  overflow: hidden;
+  position: relative;
+}
+
+.win-progress-fill {
+  height: 100%;
+  background: #0a246a;
+  display: flex;
+  align-items: center;
+  transition: width 0.4s ease;
+}
+
+.win-progress-block {
+  width: 8px;
+  height: 12px;
+  background: #0a246a;
+  margin: 0 1px;
+  border: 1px solid #6b8dd4;
+}
+
+/* Tooltip */
+.win-tooltip {
+  background: #ffffe1;
+  border: 1px solid #000;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-family: "Tahoma", Arial, sans-serif;
+}
+
+/* List item hover */
+.win-list-item:hover {
+  background: #0a246a;
+  color: #ffffff;
+}
+
+.win-list-item.selected {
+  background: #0a246a;
+  color: #ffffff;
+}
+
+/* Start button */
+.win-start-btn {
+  background: var(--win-silver);
+  border-top: 2px solid var(--win-border-light);
+  border-left: 2px solid var(--win-border-light);
+  border-right: 2px solid var(--win-border-darker);
+  border-bottom: 2px solid var(--win-border-darker);
+  padding: 2px 8px;
+  font-weight: bold;
+  font-size: 11px;
+  font-family: "Tahoma", Arial, sans-serif;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Dotted focus ring */
+.win-focus:focus {
+  outline: 1px dotted #000;
+  outline-offset: 1px;
+}
+
+@keyframes slide-in {
+  0% { opacity: 0; transform: translateY(-4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-out {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.15s ease-out forwards;
+}
+
+.animate-fade-out {
+  animation: fade-out 0.15s ease-in forwards;
 }
